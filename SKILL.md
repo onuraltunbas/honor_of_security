@@ -63,6 +63,8 @@ Formal and plain, black and white, no marketing tone. Keep common technical term
 
 Build: copy `scripts/example.json`, fill it in, then run `python3 scripts/report.py report.json report.pdf`. It needs Chrome or Chromium for the PDF; otherwise it leaves an HTML file to print. Look at every rendered page before delivery.
 
+**Redacted copy for third parties:** make it a separate file and leave the original unchanged. Delete the sensitive text from the source and draw an empty black bar in its place; never cover live text. Remove client name, domain, addresses, paths, file names, versions, vendor names, prices, searchable quotes and identifying finding prefixes. Black out screenshots in the pixels. Then check extracted text, document title, header, images and raw file contents for leaks. Say that a reader may still guess the client from context.
+
 ## 6. Disclaimer (use only the parts that are true)
 > This review was carried out at the request and with the approval of the site owner, from outside, on publicly reachable pages, files and services. No login, password guessing, injection, bypass or denial of service was attempted, and no customer data was accessed. The report reflects what was observable at the stated times. It is not a guarantee, certification, penetration test or legal opinion. Applying the recommendations, with backups and testing, is the owner's decision and responsibility. To the extent the law allows, the author is not liable for losses arising from applying or not applying them, or from existing or later faults. Liability that cannot be limited by law is reserved.
 

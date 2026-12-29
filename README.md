@@ -112,6 +112,10 @@ If no supported Chromium-based browser binary is found, `report.py` writes `<out
 | `before` / `after` | Sections accepting `title` plus `text` (paragraphs), `list` (bullets), and/or `table` (row matrix with header row) |
 | `findings` | List of objects with `severity`, `title`, `component`, `description`, `impact`, `evidence`, `recommendation` (optional `id`; auto-assigned as `F-01`, `F-02`, ...) |
 
+### 4. Redacted Copy
+
+`SKILL.md` also describes how to prepare a redacted copy for third parties, with sensitive text removed from the file rather than covered.
+
 ## Contributing
 
 Lessons from real reviews are welcome as short, general rules in `SKILL.md`. Do not include client names, domains, addresses, findings, personal data, local paths, or secrets.
