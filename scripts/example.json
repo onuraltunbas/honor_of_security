@@ -1,0 +1,6 @@
+{"lang":"en","title":"Technical and Security Review","target":"example.com","author":"Author name","version":"1.0","recipient":"Company name",
+"labels":{"author":"Prepared by","date":"Report date","version":"Version","recipient":"Distribution","contents":"Contents","list":"Finding list","details":"Detailed findings","total":"Total","finding":"Finding","severity":"Severity","component":"Component","description":"Description","impact":"Impact","evidence":"Evidence","recommendation":"Recommendation"},
+"severities":["Critical","High","Medium","Low"],
+"before":[{"title":"Executive summary","text":["Summary here."]},{"title":"Scope and method","list":["What was checked","What was out of scope"]}],
+"findings":[{"severity":"Low","title":"Example finding","component":"/path","description":"What was observed.","impact":"Why it matters.","evidence":"Raw evidence and time.","recommendation":"What to do, and side effects."}],
+"after":[{"title":"Remediation plan","table":[["Order","Work","Findings"],["1","Example","F-01"]]},{"title":"Authorization and disclaimer","text":["Use only statements that are true."]}]}
