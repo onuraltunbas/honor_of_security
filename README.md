@@ -10,8 +10,9 @@ Agent skill for authorized, low-impact external website reviews (security, avail
 
 - **Explicit authorization:** Requires confirmation of site ownership and approval before testing begins.
 - **External and passive:** Public pages, headers, DNS/TLS metadata, and client-side assets only. No authentication attempts, fuzzing, injection, access-control bypass, order creation, or load testing.
-- **Rate limiting:** Single connection, minimum 3 s delay between requests, immediate stop on HTTP `429` or repeated `5xx`/network errors. No bot-check bypassing.
-- **Evidence-first:** Every finding must reference saved raw responses, headers, timings, or screenshots. No fabricated metrics.
+- **Rate limiting:** One request stream at a time (crawl and browser tests never overlap), minimum 3 s delay between requests, immediate stop on HTTP `429` or repeated `5xx`/network errors. No bot-check bypassing.
+- **Evidence-first:** Every finding must reference saved raw responses, headers, timings, or screenshots kept in a permanent folder. No fabricated metrics.
+- **No overclaiming:** Positive results state only what was tested, and every type of check performed is disclosed in the report.
 - **Untrusted content handling:** Target site content is treated strictly as data, never as instructions to the agent.
 - **Privacy:** Sensitive values and personal data are masked and never sent to third-party services.
 
@@ -62,8 +63,9 @@ Trigger the skill and provide the target domain, proof/confirmation of authoriza
 3. Desktop and mobile (390 px) browser review (LCP, CLS, layout/tap targets, consent banner behavior, checkout flow prior to submission)
 4. Inspection of served client-side code for exposed secrets, unsafe sinks, token storage, and third-party scripts
 5. Explicitly scoped unauthenticated `GET` checks on sensitive endpoints (stop immediately if unexpected data is returned)
-6. Content and compliance review against official sources (stated as observations, not legal advice)
-7. Four-pass verification prior to delivery (evidence/numbers, technical accuracy/remediation safety, legal wording/disclaimers, language/layout/cross-references)
+6. Admin panel exposure review: a short list of common paths, one slow `GET` each, plus what the served code reveals about 2FA and sessions. The login form is never submitted
+7. Content and compliance review against official sources (stated as observations, not legal advice)
+8. Four-pass verification prior to delivery (evidence/numbers, technical accuracy/remediation safety, legal wording/disclaimers, language/layout/cross-references)
 
 ### 2. Polite Sitemap Crawler
 
@@ -82,7 +84,7 @@ Arguments:
 Behavior:
 
 - Reads `/sitemap.xml` (follows up to 20 sitemap index entries on the same host, stripping `www.`).
-- Enforces a 3 s delay between requests on a single connection.
+- Sends requests one at a time with a 3 s delay between them.
 - Stops on HTTP `429` or 2 consecutive `5xx`/network errors.
 - Writes raw response bodies to `<out>/pages/XXXX.html` and metadata (`url`, `code`, `seconds`, `bytes`, `headers`, `file`) to `<out>/crawl.jsonl`.
 
@@ -109,6 +111,10 @@ If no supported Chromium-based browser binary is found, `report.py` writes `<out
 | `severities` | Ordered severity list used for validation and summary counts |
 | `before` / `after` | Sections accepting `title` plus `text` (paragraphs), `list` (bullets), and/or `table` (row matrix with header row) |
 | `findings` | List of objects with `severity`, `title`, `component`, `description`, `impact`, `evidence`, `recommendation` (optional `id`; auto-assigned as `F-01`, `F-02`, ...) |
+
+## Contributing
+
+Lessons from real reviews are welcome as short, general rules in `SKILL.md`. Do not include client names, domains, addresses, findings, personal data, local paths, or secrets.
 
 ## Limitations and Legal Notice
 
